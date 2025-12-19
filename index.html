@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afrobody.shop - Beauté Afro & Wellness | Services + Produits + Community</title>
+    <meta name="description" content="Plateforme de services beauté afro, produits artisanaux français et community e-learning. Tressage, soins corps, wellness et tutoriels.">
+    <style>
+        :root {
+            --color-primary: #2180ae;
+            --color-primary-dark: #1a6a8e;
+            --color-accent: #e67e22;
+            --color-success: #27ae60;
+            --color-text: #2c3e50;
+            --color-text-light: #7f8c8d;
+            --color-bg: #f8f9fa;
+            --color-surface: #ffffff;
+            --color-border: #ecf0f1;
+            --spacing-sm: 0.5rem;
+            --spacing-md: 1rem;
+            --spacing-lg: 2rem;
+            --spacing-xl: 3rem;
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+        }
+
+        /* Header & Nav */
+        header {
+            background: var(--color-surface);
+            border-bottom: 1px solid var(--color-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-md) var(--spacing-lg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-lg);
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--color-text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .btn {
+            padding: var(--spacing-md) var(--spacing-lg);
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(33, 128, 174, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2180ae 0%, #1a6a8e 100%);
+            color: white;
+            padding: var(--spacing-xl) var(--spacing-lg);
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: var(--spacing-md);
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.95;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Features Section */
+        .section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: var(--spacing-xl) var(--spacing-lg);
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: var(--spacing-xl);
+            color: var(--color-text);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .feature-card {
+            background: var(--color-surface);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-text);
+        }
+
+        .feature-card p {
+            color: var(--color-text-light);
+            margin: 0;
+        }
+
+        /* Three Pillars Section */
+        .pillars {
+            background-color: var(--color-bg);
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--spacing-xl);
+        }
+
+        .pillar {
+            background: var(--color-surface);
+            padding: var(--spacing-xl);
+            border-radius: 12px;
+            border-left: 4px solid var(--color-primary);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .pillar h2 {
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--color-primary);
+        }
+
+        .pillar ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .pillar li {
+            padding: var(--spacing-sm) 0;
+            color: var(--color-text-light);
+            position: relative;
+            padding-left: 1.5rem;
+        }
+
+        .pillar li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--color-success);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Financial Section */
+        .financial {
+            background: var(--color-surface);
+        }
+
+        .financial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--spacing-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .financial-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+            padding: var(--spacing-lg);
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        .financial-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .financial-label {
+            color: var(--color-text-light);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #2180ae 0%, #1a6a8e 100%);
+            color: white;
+            text-align: center;
+            padding: var(--spacing-xl) var(--spacing-lg);
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cta p {
+            font-size: 1.1rem;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.95;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: #ecf0f1;
+            padding: var(--spacing-xl) var(--spacing-lg);
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        footer p {
+            margin: var(--spacing-sm) 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .nav-links {
+                gap: var(--spacing-md);
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-cta .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="#" class="logo">🌍 Afrobody</a>
+            <ul class="nav-links">
+                <li><a href="#services">Services</a></li>
+                <li><a href="#products">Produits</a></li>
+                <li><a href="#community">Community</a></li>
+                <li><a href="#contact" class="btn btn-primary">Rejoindre</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Beauté Afro, Authentique & Inclusive</h1>
+            <p>Services beauté spécialisés + Produits artisanaux français + Community e-learning</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn btn-primary">Réserver un Service</a>
+                <a href="#products" class="btn btn-secondary">Découvrir les Produits</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+        <h2 class="section-title">Pourquoi Afrobody.shop ?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏠</div>
+                <h3>Services à Domicile</h3>
+                <p>Stylistes spécialisés afro qui viennent chez vous. Confort, qualité, rapidité.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🧴</div>
+                <h3>Produits Maison</h3>
+                <p>Formulations artisanales sources locales. Soins cheveux & corps 100% naturels.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3>E-Learning Community</h3>
+                <p>Tutoriels vidéo, webinaires experts, consultation avec stylistes. Apprendre + acheter.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💎</div>
+                <h3>Qualité Premium</h3>
+                <p>Artisans français certifiés. Soins spécialisés peaux noires & cheveux afro.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🤝</div>
+                <h3>Community Native</h3>
+                <p>Espace bienveillant. Stylistes & clients s'entraident. Fidélité récompensée.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🌱</div>
+                <h3>Durable & Éthique</h3>
+                <p>Packaging eco-responsible, fair trade, zéro déchet. Impact local & global.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three Pillars Section -->
+    <section class="section pillars">
+        <h2 class="section-title">Les 3 Piliers d'Afrobody</h2>
+        <div class="pillars-grid">
+            <!-- Pillar 1 -->
+            <div class="pillar">
+                <h2>🎯 Services Beauté</h2>
+                <ul>
+                    <li><strong>Cheveux Afro</strong> : Tressage, locs, twists, défrisage naturel</li>
+                    <li><strong>Body Wellness</strong> : Massages, soins peau, rituels traditionnels</li>
+                    <li><strong>Consultations</strong> : Diagnostic + routine personnalisée</li>
+                    <li><strong>Stylistes Certifiées</strong> : Portfolio visible, ratings transparentes</li>
+                    <li><strong>Booking 24h</strong> : Paiement sécurisé, confirmation immédiate</li>
+                </ul>
+            </div>
+
+            <!-- Pillar 2 -->
+            <div class="pillar">
+                <h2>🧴 Produits D2C</h2>
+                <ul>
+                    <li><strong>Hair Care</strong> : Leave-in, deep mask, hair oils, curl creams</li>
+                    <li><strong>Body Care</strong> : Body butter, gommages, soaps artisanaux</li>
+                    <li><strong>Wellness</strong> : Tisanes, supplements, rituels spa</li>
+                    <li><strong>Sourcing Local</strong> : Artisans français (Provence, Alsace)</li>
+                    <li><strong>Marges 75%+</strong> : Small-batch, packaging premium, direct-to-consumer</li>
+                </ul>
+            </div>
+
+            <!-- Pillar 3 -->
+            <div class="pillar">
+                <h2>📚 E-Learning & Community</h2>
+                <ul>
+                    <li><strong>Content Gratuit</strong> : 50+ tutoriels, articles, forum</li>
+                    <li><strong>Premium Tier</strong> : Webinaires experts, consultations mensuelles (€5/mois)</li>
+                    <li><strong>VIP Tier</strong> : Consultation styliste in-home, early access (€15/mois)</li>
+                    <li><strong>TikTok-Ready</strong> : Shorts 15-30sec, haute production, viral-focused</li>
+                    <li><strong>Cross-Sell</strong> : Chaque tutoriel = opportunity produits + services</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Financial Section -->
+    <section class="section financial">
+        <h2 class="section-title">Modèle Financier (Year 1)</h2>
+        <div class="financial-grid">
+            <div class="financial-card">
+                <div class="financial-number">€248k</div>
+                <div class="financial-label">Revenue Year 1</div>
+            </div>
+            <div class="financial-card">
+                <div class="financial-number">€180k</div>
+                <div class="financial-label">Services Marketplace</div>
+            </div>
+            <div class="financial-card">
+                <div class="financial-number">€48k</div>
+                <div class="financial-label">Community Premium</div>
+            </div>
+            <div class="financial-card">
+                <div class="financial-number">€45k</div>
+                <div class="financial-label">EBITDA (18% margin)</div>
+            </div>
+            <div class="financial-card">
+                <div class="financial-number">€730k</div>
+                <div class="financial-label">Revenue Year 2 (proj.)</div>
+            </div>
+            <div class="financial-card">
+                <div class="financial-number">50+</div>
+                <div class="financial-label">Stylists on Platform</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section">
+        <h2 class="section-title">Roadmap 12 Mois</h2>
+        <div class="features-grid">
+            <div class="feature-card" style="border-left: 4px solid #2180ae;">
+                <h3>M1-M2: MVP Launch</h3>
+                <p>Platform dev + 15 stylistes beta. Marketplace core (booking, payment, profiles).</p>
+            </div>
+            <div class="feature-card" style="border-left: 4px solid #e67e22;">
+                <h3>M3-M4: Public Soft Launch</h3>
+                <p>Paris metro go-live. 5-7 produits lancés. Community platform beta (blog + video).</p>
+            </div>
+            <div class="feature-card" style="border-left: 4px solid #27ae60;">
+                <h3>M5-M6: Growth Phase</h3>
+                <p>Paid ads €1-2k/week. 50 stylists, 800+ clients. Premium community live.</p>
+            </div>
+            <div class="feature-card" style="border-left: 4px solid #2980b9;">
+                <h3>M7-M9: Scale & Optimize</h3>
+                <p>Community content 3x/week. 75+ stylists. Retail partnerships. EU prep.</p>
+            </div>
+            <div class="feature-card" style="border-left: 4px solid #8e44ad;">
+                <h3>M10-M12: Profitability</h3>
+                <p>Retention optimization. Profitability analysis. EU expansion validation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <h2>Prêt à Rejoindre le Mouvement ?</h2>
+        <p>Stylistes, clients, partenaires — on construit ensemble la beauté afro de demain.</p>
+        <button onclick="handleSignup()" class="btn btn-primary">Rejoindre Afrobody.shop</button>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Afrobody.shop | Beauté Afro Authentique & Inclusive</p>
+        <p>Paris 🇫🇷 | Coming to EU 🌍</p>
+        <p>
+            <a href="#" style="color: #ecf0f1; text-decoration: none; margin: 0 1rem;">Privacy</a> |
+            <a href="#" style="color: #ecf0f1; text-decoration: none; margin: 0 1rem;">Terms</a> |
+            <a href="#" style="color: #ecf0f1; text-decoration: none; margin: 0 1rem;">Contact</a>
+        </p>
+    </footer>
+
+    <script>
+        function handleSignup() {
+            alert('Coming Soon! Form de signup sera live en janvier 2025.\n\nContactez: hello@afrobody.shop');
+        }
+
+        // Fade-in animations on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card, .pillar, .financial-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
